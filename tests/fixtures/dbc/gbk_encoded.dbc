@@ -1,0 +1,4 @@
+VERSION ""
+BU_: BODY_ECU ECU_A
+BO_ 100 GbkComment: 8 BODY_ECU
+ SG_ Temperature : 0|16@1+ (0.1,-40) [-40|125] "…„ œ∂»" ECU_A

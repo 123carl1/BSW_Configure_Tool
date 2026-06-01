@@ -1,0 +1,71 @@
+# Windows / editor
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.idea/
+.codegraph/
+.playwright-cli/
+.vscode/
+
+# Logs / temporary files
+.worktrees/
+*.log
+*.tmp
+*.temp
+.tmp/
+*.bak
+*.orig
+*.swp
+*.swo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.next/
+.nuxt/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# C / embedded build outputs
+Debug/
+Release/
+Objects/
+Listings/
+*.o
+*.obj
+*.d
+*.elf
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.su
+*.gcno
+*.gcda
+
+# Generated AUTOSAR/BSW artifacts, keep source templates tracked explicitly.
+generated/
+gen/
+output/
+outputs/
+
+# Local customer/trial samples
+examples/acm_*.json

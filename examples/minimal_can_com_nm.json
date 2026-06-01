@@ -1,0 +1,87 @@
+{
+  "project": "PotCan",
+  "controllers": [
+    {
+      "name": "CAN0",
+      "controller_id": 0,
+      "hth": 21,
+      "hrh": 20
+    }
+  ],
+  "pdus": [
+    {
+      "name": "TxStatus",
+      "direction": "tx",
+      "controller": "CAN0",
+      "hardware_object": 21,
+      "can_id": "0x123",
+      "can_id_type": "standard",
+      "cycle_time_ms": 10,
+      "dlc": 8,
+      "signals": [
+        {
+          "name": "LampRequest",
+          "start_bit": 0,
+          "bit_length": 8,
+          "endianness": "little",
+          "type": "uint8"
+        }
+      ]
+    },
+    {
+      "name": "RxCommand",
+      "direction": "rx",
+      "controller": "CAN0",
+      "hardware_object": 20,
+      "can_id": "0x321",
+      "can_id_type": "standard",
+      "dlc": 8,
+      "signals": [
+        {
+          "name": "LampCommand",
+          "start_bit": 0,
+          "bit_length": 8,
+          "endianness": "little",
+          "type": "uint8"
+        }
+      ]
+    },
+    {
+      "name": "PotZCUDCAN1NMFr01",
+      "direction": "tx",
+      "controller": "CAN0",
+      "hardware_object": 21,
+      "can_id": "0x507",
+      "can_id_type": "standard",
+      "dlc": 8,
+      "is_nm": true,
+      "signals": []
+    },
+    {
+      "name": "PotBodyNMFrReceive",
+      "direction": "rx",
+      "controller": "CAN0",
+      "hardware_object": 20,
+      "can_id": "0x500",
+      "can_id_type": "standard",
+      "dlc": 8,
+      "is_nm": true,
+      "signals": []
+    }
+  ],
+  "network_management": {
+    "network_handle": 0,
+    "node_id": 7,
+    "tx_pdu": "PotZCUDCAN1NMFr01",
+    "rx_pdus": [
+      "PotBodyNMFrReceive"
+    ],
+    "nid_position": 0,
+    "cbv_position": 1,
+    "main_function_period_ms": 5,
+    "msg_cycle_time_ms": 2,
+    "repeat_message_time_ms": 3,
+    "timeout_time_ms": 4,
+    "wait_bus_sleep_time_ms": 3
+  }
+}

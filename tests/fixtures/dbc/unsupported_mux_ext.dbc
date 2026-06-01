@@ -1,0 +1,15 @@
+VERSION "UNIT_TEST_UNSUPPORTED"
+
+NS_ :
+    NS_DESC_
+
+BS_:
+
+BU_: BODY_ECU ECU_A
+
+BO_ 512 MuxFrame: 8 ECU_A
+ SG_ Mode M : 0|4@1+ (1,0) [0|15] "" BODY_ECU
+ SG_ Payload m1 : 8|8@1+ (1,0) [0|255] "" BODY_ECU
+
+BO_ 2147483939 ExtendedFrame: 8 ECU_A
+ SG_ ExtValue : 0|8@1+ (1,0) [0|255] "" BODY_ECU

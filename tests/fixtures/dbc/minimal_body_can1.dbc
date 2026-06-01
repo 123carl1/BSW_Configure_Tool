@@ -1,0 +1,36 @@
+VERSION "UNIT_TEST_BODY_CAN1"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_DEF_DEF_
+    BA_
+
+BS_:
+
+BU_: BODY_ECU ECU_A ECU_B Vector__XXX
+
+BO_ 256 TxStatus: 8 BODY_ECU
+ SG_ LampRequest : 0|8@1+ (1,0) [0|255] "" ECU_A
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] "" ECU_A
+ SG_ SignedMotorola : 31|8@0- (0.1,-40) [-40|210] "degC" ECU_A
+
+BO_ 513 RxCommand: 8 ECU_A
+ SG_ Enable : 0|1@1+ (1,0) [0|1] "" BODY_ECU
+ SG_ CommandValue : 8|16@1+ (0.5,0) [0|1000] "kph" BODY_ECU
+
+BO_ 837 RxBroad: 8 ECU_B
+ SG_ BroadValue : 0|8@1+ (1,0) [0|255] "" BODY_ECU
+
+BO_ 1911 RxNoFilter: 8 ECU_B
+ SG_ LostValue : 0|8@1+ (1,0) [0|255] "" BODY_ECU
+
+BO_ 546 OtherOnly: 8 ECU_A
+ SG_ OtherValue : 0|8@1+ (1,0) [0|255] "" ECU_B
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 513 20;
+BA_ "GenMsgCycleTime" BO_ 837 100;

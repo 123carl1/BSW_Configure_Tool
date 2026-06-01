@@ -1,0 +1,104 @@
+{
+  "project": "SecurityRoutineDcm",
+  "controllers": [
+    {
+      "name": "CAN0",
+      "controller_id": 0,
+      "hth": 0,
+      "hrh": 1
+    }
+  ],
+  "pdus": [
+    {
+      "name": "DiagReq",
+      "direction": "rx",
+      "controller": "CAN0",
+      "hardware_object": 1,
+      "can_id": "0x7E0",
+      "can_id_type": "standard",
+      "dlc": 8,
+      "signals": []
+    },
+    {
+      "name": "DiagResp",
+      "direction": "tx",
+      "controller": "CAN0",
+      "hardware_object": 0,
+      "can_id": "0x7E8",
+      "can_id_type": "standard",
+      "dlc": 8,
+      "signals": []
+    }
+  ],
+  "nvm_blocks": [
+    {
+      "name": "VehicleConfig",
+      "block_id": 2,
+      "length": 8,
+      "ram_block_symbol": "NvM_RamBlock_VehicleConfig",
+      "rom_default": "0x0102030405060708",
+      "crc": true,
+      "write_protected": false,
+      "immediate_write": true
+    }
+  ],
+  "diagnostics": {
+    "rx_pdu": "DiagReq",
+    "tx_pdu": "DiagResp",
+    "max_payload_length": 64,
+    "dids": [
+      {
+        "name": "VehicleConfigDid",
+        "did": "0xF190",
+        "nvm_block": "VehicleConfig",
+        "read": true,
+        "write": true,
+        "write_session": "ExtendedSession",
+        "write_security_level": "ProgrammingLevel"
+      }
+    ],
+    "sessions": [
+      {
+        "name": "DefaultSession",
+        "id": "0x01"
+      },
+      {
+        "name": "ExtendedSession",
+        "id": "0x03"
+      }
+    ],
+    "security_levels": [
+      {
+        "name": "ProgrammingLevel",
+        "level": 1,
+        "request_seed_subfunction": "0x01",
+        "send_key_subfunction": "0x02",
+        "seed": "0x12345678",
+        "algorithm": "xor32",
+        "algorithm_mask": "0xFFFFFFFF",
+        "max_attempts": 2,
+        "delay_ticks": 3
+      }
+    ],
+    "routines": [
+      {
+        "name": "NvMCommitRoutine",
+        "routine_id": "0x0201",
+        "start_session": "ExtendedSession",
+        "security_level": "ProgrammingLevel",
+        "result": "0xCAFE",
+        "bind_nvm_block": "VehicleConfig"
+      }
+    ],
+    "dem_events": [
+      {
+        "name": "VehicleConfigDtc",
+        "event_id": 1,
+        "dtc": "0x123456",
+        "status": "0x08",
+        "snapshot_data": [],
+        "extended_data": []
+      }
+    ]
+  }
+}

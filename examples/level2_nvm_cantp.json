@@ -1,0 +1,97 @@
+{
+  "project": "Level2Diag",
+  "controllers": [
+    {
+      "name": "CAN0",
+      "controller_id": 0,
+      "can_driver_id": 0,
+      "hth": 0,
+      "hrh": 1
+    }
+  ],
+  "pdus": [
+    {
+      "name": "DiagReq",
+      "direction": "rx",
+      "controller": "CAN0",
+      "hardware_object": 1,
+      "can_id": 2016,
+      "can_id_type": "standard",
+      "dlc": 8,
+      "signals": []
+    },
+    {
+      "name": "DiagResp",
+      "direction": "tx",
+      "controller": "CAN0",
+      "hardware_object": 0,
+      "can_id": 2024,
+      "can_id_type": "standard",
+      "dlc": 8,
+      "signals": []
+    }
+  ],
+  "nvm_blocks": [
+    {
+      "name": "VehicleConfig",
+      "block_id": 2,
+      "length": 8,
+      "management_type": "native",
+      "ram_block_symbol": "NvM_RamBlock_VehicleConfig",
+      "rom_block_symbol": "NvM_RomBlock_VehicleConfig",
+      "nv_block_symbol": "NvM_NvBlock_VehicleConfig",
+      "rom_default": "0x0102030405060708",
+      "crc": true,
+      "crc_type": "crc32",
+      "write_protected": false,
+      "write_once": false,
+      "select_block_for_readall": true,
+      "select_block_for_writeall": true,
+      "immediate_write": true,
+      "job_priority": 1
+    },
+    {
+      "name": "ReadOnlyCal",
+      "block_id": 3,
+      "length": 2,
+      "management_type": "native",
+      "ram_block_symbol": "NvM_RamBlock_ReadOnlyCal",
+      "rom_block_symbol": "NvM_RomBlock_ReadOnlyCal",
+      "nv_block_symbol": "NvM_NvBlock_ReadOnlyCal",
+      "rom_default": "0xAA55",
+      "crc": false,
+      "crc_type": "none",
+      "write_protected": true,
+      "write_once": true,
+      "select_block_for_readall": false,
+      "select_block_for_writeall": false,
+      "immediate_write": false,
+      "job_priority": 3
+    }
+  ],
+  "diagnostics": {
+    "rx_pdu": "DiagReq",
+    "tx_pdu": "DiagResp",
+    "max_payload_length": 64,
+    "cantp": {
+      "addressing_format": "normal",
+      "block_size": 1,
+      "stmin_ms": 5,
+      "n_as_ms": 20,
+      "n_ar_ms": 20,
+      "n_bs_ms": 30,
+      "n_br_ms": 30,
+      "n_cs_ms": 40,
+      "n_cr_ms": 40
+    },
+    "dids": [
+      {
+        "name": "VehicleConfigDid",
+        "did": "0xF190",
+        "nvm_block": "VehicleConfig",
+        "read": true,
+        "write": true
+      }
+    ]
+  }
+}

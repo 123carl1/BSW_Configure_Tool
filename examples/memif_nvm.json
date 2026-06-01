@@ -1,0 +1,50 @@
+{
+  "project": "MemIfNvm",
+  "controllers": [
+    {
+      "name": "CAN0",
+      "controller_id": 0,
+      "hth": 0,
+      "hrh": 1
+    }
+  ],
+  "pdus": [],
+  "nvm_blocks": [
+    {
+      "name": "VehicleConfig",
+      "block_id": 2,
+      "length": 8,
+      "management_type": "native",
+      "ram_block_symbol": "NvM_RamBlock_VehicleConfig",
+      "rom_block_symbol": "NvM_RomBlock_VehicleConfig",
+      "nv_block_symbol": "NvM_NvBlock_VehicleConfig",
+      "rom_default": "0x0102030405060708",
+      "crc": true,
+      "crc_type": "crc32",
+      "write_protected": false,
+      "write_once": false,
+      "select_block_for_readall": true,
+      "select_block_for_writeall": true,
+      "immediate_write": true,
+      "job_priority": 1
+    },
+    {
+      "name": "ReadOnlyCal",
+      "block_id": 3,
+      "length": 2,
+      "management_type": "native",
+      "ram_block_symbol": "NvM_RamBlock_ReadOnlyCal",
+      "rom_block_symbol": "NvM_RomBlock_ReadOnlyCal",
+      "nv_block_symbol": "NvM_NvBlock_ReadOnlyCal",
+      "rom_default": "0xAA55",
+      "crc": false,
+      "crc_type": "none",
+      "write_protected": true,
+      "write_once": true,
+      "select_block_for_readall": false,
+      "select_block_for_writeall": false,
+      "immediate_write": false,
+      "job_priority": 3
+    }
+  ]
+}

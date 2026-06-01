@@ -1,0 +1,28 @@
+* text=auto
+
+*.c text eol=crlf
+*.h text eol=crlf
+*.cpp text eol=crlf
+*.hpp text eol=crlf
+*.cs text eol=crlf
+*.s text eol=crlf
+*.S text eol=crlf
+*.ld text eol=crlf
+
+*.md text eol=crlf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.xml text eol=lf
+*.arxml text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.xlsx binary
+*.xlsm binary
+*.dbc text eol=crlf
+*.ldf text eol=crlf

@@ -1,0 +1,48 @@
+{
+  "project": "BodyCan",
+  "controllers": [
+    {
+      "name": "CAN0",
+      "controller_id": 0,
+      "can_driver_id": 0,
+      "hth": 0,
+      "hrh": 1
+    }
+  ],
+  "pdus": [
+    {
+      "name": "TxStatus",
+      "direction": "tx",
+      "controller": "CAN0",
+      "can_id": "0x123",
+      "can_id_type": "standard",
+      "dlc": 8,
+      "signals": [
+        {
+          "name": "LampRequest",
+          "start_bit": 0,
+          "bit_length": 8,
+          "endianness": "little",
+          "type": "uint8"
+        }
+      ]
+    },
+    {
+      "name": "RxCommand",
+      "direction": "rx",
+      "controller": "CAN0",
+      "can_id": "0x321",
+      "can_id_type": "standard",
+      "dlc": 8,
+      "signals": [
+        {
+          "name": "LampCommand",
+          "start_bit": 0,
+          "bit_length": 1,
+          "endianness": "little",
+          "type": "boolean"
+        }
+      ]
+    }
+  ]
+}
